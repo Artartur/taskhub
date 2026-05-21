@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Field from "../Field";
 import SubmitButton from "../SubmitButton";
+import { Tab } from "@/app/interfaces/tab";
 import { registerSchema } from "@/app/schemas/auth.schema";
 import { register } from "@/app/services/auth.service";
 import { createFormAction } from "@/app/utils/createFormAction";
@@ -13,7 +14,11 @@ const registerAction = createFormAction(
   "Não foi possível criar a conta. Tente novamente.",
 );
 
-export default function RegisterForm() {
+export default function RegisterForm({
+  onTabChange,
+}: {
+  onTabChange: (tab: Tab) => void;
+}) {
   const [state, formAction] = useActionState(registerAction, null);
 
   return (
@@ -42,6 +47,17 @@ export default function RegisterForm() {
       )}
 
       <SubmitButton label="Criar conta" />
+
+      <p className="text-center text-sm text-stone-500">
+        Já tem conta?{" "}
+        <button
+          type="button"
+          onClick={() => onTabChange("login")}
+          className="text-stone-900 font-medium hover:underline"
+        >
+          Entrar
+        </button>
+      </p>
     </form>
   );
 }

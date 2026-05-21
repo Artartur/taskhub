@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Field from "../Field";
 import SubmitButton from "../SubmitButton";
+import { Tab } from "@/app/interfaces/tab";
 import { loginSchema } from "@/app/schemas/auth.schema";
 import { login } from "@/app/services/auth.service";
 import { createFormAction } from "@/app/utils/createFormAction";
@@ -13,7 +14,11 @@ const loginAction = createFormAction(
   "Email ou senha inválidos.",
 );
 
-export default function LoginForm() {
+export default function LoginForm({
+  onTabChange,
+}: {
+  onTabChange: (tab: Tab) => void;
+}) {
   const [state, formAction] = useActionState(loginAction, null);
 
   return (
@@ -36,6 +41,17 @@ export default function LoginForm() {
       )}
 
       <SubmitButton label="Entrar" />
+
+      <p className="text-center text-sm text-stone-500">
+        Não tem conta?{" "}
+        <button
+          type="button"
+          onClick={() => onTabChange("register")}
+          className="text-stone-900 font-medium hover:underline"
+        >
+          Cadastre-se
+        </button>
+      </p>
     </form>
   );
 }
