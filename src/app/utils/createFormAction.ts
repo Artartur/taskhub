@@ -1,6 +1,6 @@
 import { ZodType } from "zod";
 
-export type FormState = { error: string } | null;
+export type FormState = { error: string } | { success: true } | null;
 
 export function createFormAction<T>(
   schema: ZodType<T>,
@@ -18,6 +18,6 @@ export function createFormAction<T>(
       return { error: errorMessage };
     }
 
-    return null;
+    return { success: true };
   };
 }
