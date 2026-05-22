@@ -136,7 +136,10 @@ export default function TaskModal({
             >
               Cancelar
             </button>
-            <SubmitButton label={isEdit ? "Salvar" : "Criar"} />
+            <SubmitButton
+              label={isEdit ? "Salvar" : "Criar"}
+              className="flex-1"
+            />
           </div>
         </form>
       </div>
