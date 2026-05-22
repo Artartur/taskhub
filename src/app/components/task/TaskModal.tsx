@@ -16,11 +16,14 @@ async function taskAction(
   const id = formData.get("id") as string | null;
   const done = formData.get("done") === "true";
   const result = createTaskSchema.safeParse(Object.fromEntries(formData));
+
   if (!result.success) return { error: result.error.issues[0].message };
+
   try {
     const task = id
       ? await updateTask(id, { ...result.data, done })
       : await createTask({ ...result.data, done: false });
+
     return { success: true, task };
   } catch {
     return {

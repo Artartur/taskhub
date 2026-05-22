@@ -14,7 +14,7 @@ import Toast from "../Toast";
 const loginAction = createFormAction(
   loginSchema,
   login,
-  "Invalid email or password",
+  "Email ou senha inválidos.",
 );
 
 export default function LoginForm({

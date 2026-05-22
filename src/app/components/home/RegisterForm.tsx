@@ -13,7 +13,7 @@ import { createFormAction } from "@/app/utils/createFormAction";
 const registerAction = createFormAction(
   registerSchema,
   register,
-  "We were unable to create the account. Please try again.",
+  "Não foi possível criar a conta. Tente novamente.",
 );
 
 export default function RegisterForm({
@@ -28,7 +28,7 @@ export default function RegisterForm({
     state && state !== dismissedFor
       ? "error" in state
         ? { message: state.error, type: "error" }
-        : { message: "Account created successfully!", type: "success" }
+        : { message: "Conta criada com sucesso!", type: "success" }
       : null;
 
   useEffect(() => {
