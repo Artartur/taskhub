@@ -15,9 +15,9 @@ const loginAction = createFormAction(
 );
 
 export default function LoginForm({
-  onTabChange,
+  onTabChangeAction,
 }: {
-  onTabChange: (tab: Tab) => void;
+  onTabChangeAction: (tab: Tab) => void;
 }) {
   const [state, formAction] = useActionState(loginAction, null);
 
@@ -46,7 +46,7 @@ export default function LoginForm({
         Não tem conta?{" "}
         <button
           type="button"
-          onClick={() => onTabChange("register")}
+          onClick={() => onTabChangeAction("register")}
           className="text-stone-900 font-medium hover:underline"
         >
           Cadastre-se

@@ -23,13 +23,13 @@ export default function Home() {
           </p>
         </div>
 
-        <TabSwitcher activeTab={activeTab} onTabChange={setActiveTab} />
+        <TabSwitcher activeTab={activeTab} onTabChangeAction={setActiveTab} />
 
         <div className="bg-white rounded-2xl p-6 shadow-xs border border-stone-200">
           {activeTab === "login" ? (
-            <LoginForm onTabChange={setActiveTab} />
+            <LoginForm onTabChangeAction={setActiveTab} />
           ) : (
-            <RegisterForm onTabChange={setActiveTab} />
+            <RegisterForm onTabChangeAction={setActiveTab} />
           )}
         </div>
       </div>

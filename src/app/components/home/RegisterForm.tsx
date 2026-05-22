@@ -15,9 +15,9 @@ const registerAction = createFormAction(
 );
 
 export default function RegisterForm({
-  onTabChange,
+  onTabChangeAction,
 }: {
-  onTabChange: (tab: Tab) => void;
+  onTabChangeAction: (tab: Tab) => void;
 }) {
   const [state, formAction] = useActionState(registerAction, null);
 
@@ -52,7 +52,7 @@ export default function RegisterForm({
         Já tem conta?{" "}
         <button
           type="button"
-          onClick={() => onTabChange("login")}
+          onClick={() => onTabChangeAction("login")}
           className="text-stone-900 font-medium hover:underline"
         >
           Entrar
