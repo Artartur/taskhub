@@ -10,6 +10,7 @@ export default function EmptyState({ onNew }: { onNew: () => void }) {
           strokeWidth={1.5}
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
         >
           <path d="M9 11l3 3L22 4" />
           <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
@@ -20,6 +21,7 @@ export default function EmptyState({ onNew }: { onNew: () => void }) {
         Crie sua primeira task para começar
       </p>
       <button
+        type="button"
         onClick={onNew}
         className="mt-5 bg-stone-900 text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-stone-800 active:scale-95 transition-all"
       >

@@ -23,6 +23,7 @@ export default function Field({
       </label>
       {rows ? (
         <textarea
+          id={name}
           className={`${fieldClass} resize-none`}
           name={name}
           rows={rows}
@@ -31,6 +32,7 @@ export default function Field({
         />
       ) : (
         <input
+          id={name}
           className={fieldClass}
           name={name}
           type={type}

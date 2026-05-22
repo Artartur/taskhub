@@ -55,14 +55,24 @@ export default function TaskModal({
   if (!open) return null;
 
   const isEdit = !!task;
+  const titleId = "task-modal-title";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center">
-      <div className="absolute inset-0 bg-black/40" onClick={onCloseAction} />
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center lg:items-center"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      role="dialog"
+    >
+      <div
+        className="absolute inset-0 bg-black/40"
+        aria-hidden="true"
+        onClick={onCloseAction}
+      />
       <div className="relative w-full max-w-lg bg-white rounded-t-3xl lg:rounded-3xl p-6 pb-10 lg:pb-6">
         <div className="w-10 h-1 bg-stone-200 rounded-full mx-auto mb-6 lg:hidden" />
 
-        <h2 className="text-lg font-bold text-stone-900 mb-5">
+        <h2 id={titleId} className="text-lg font-bold text-stone-900 mb-5">
           {isEdit ? "Editar task" : "Nova task"}
         </h2>
 
@@ -89,9 +99,10 @@ export default function TaskModal({
 
           {isEdit && (
             <button
-              type="button"
-              onClick={() => setDone((prev) => !prev)}
               className="flex items-center gap-2.5 w-fit"
+              type="button"
+              aria-pressed={done}
+              onClick={() => setDone((prev) => !prev)}
             >
               <span
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
@@ -99,6 +110,7 @@ export default function TaskModal({
                     ? "bg-stone-900 border-stone-900"
                     : "border-stone-300 hover:border-stone-500"
                 }`}
+                aria-hidden="true"
               >
                 {done && (
                   <svg
@@ -109,6 +121,7 @@ export default function TaskModal({
                     strokeWidth={3.5}
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
@@ -125,20 +138,22 @@ export default function TaskModal({
           )}
 
           {state && "error" in state && (
-            <p className="text-sm text-red-500 -mt-1">{state.error}</p>
+            <p className="text-sm text-red-500 -mt-1" role="alert">
+              {state.error}
+            </p>
           )}
 
           <div className="flex gap-3 mt-1">
             <button
+              className="flex-1 py-2.5 border border-stone-200 text-stone-700 text-sm font-medium rounded-xl hover:bg-stone-50 transition-colors"
               type="button"
               onClick={onCloseAction}
-              className="flex-1 py-2.5 border border-stone-200 text-stone-700 text-sm font-medium rounded-xl hover:bg-stone-50 transition-colors"
             >
               Cancelar
             </button>
             <SubmitButton
-              label={isEdit ? "Salvar" : "Criar"}
               className="flex-1"
+              label={isEdit ? "Salvar" : "Criar"}
             />
           </div>
         </form>

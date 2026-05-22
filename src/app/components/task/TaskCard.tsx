@@ -14,16 +14,21 @@ export default function TaskCard({
   return (
     <li className="bg-white rounded-2xl border border-stone-200 p-4 flex gap-3 items-start">
       <button
+        type="button"
+        aria-label={
+          task.done ? "Marcar como pendente" : "Marcar como concluída"
+        }
+        aria-pressed={task.done}
+        onClick={onToggle}
         className={`mt-0.5 w-5 h-5 rounded-full border-2 shrink-0 flex items-center justify-center transition-colors ${
           task.done
             ? "bg-stone-900 border-stone-900"
             : "border-stone-300 hover:border-stone-500"
         }`}
-        type="button"
-        onClick={onToggle}
       >
         {task.done && (
           <svg
+            aria-hidden="true"
             className="w-2.5 h-2.5 text-white"
             viewBox="0 0 24 24"
             fill="none"
@@ -55,10 +60,12 @@ export default function TaskCard({
       <div className="flex gap-1 shrink-0">
         <button
           className="p-1.5 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-lg transition-colors"
+          aria-label={`Editar task: ${task.title}`}
           type="button"
           onClick={onEdit}
         >
           <svg
+            aria-hidden="true"
             className="w-4 h-4"
             viewBox="0 0 24 24"
             fill="none"
@@ -73,6 +80,7 @@ export default function TaskCard({
         </button>
         <button
           className="p-1.5 text-stone-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+          aria-label={`Deletar task: ${task.title}`}
           type="button"
           onClick={onDelete}
         >
@@ -84,6 +92,7 @@ export default function TaskCard({
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
+            aria-hidden="true"
           >
             <polyline points="3 6 5 6 21 6" />
             <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" />
