@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Task } from "../interfaces/Task";
 import { ToastState } from "../interfaces/Toast";
 import { deleteTask, getTasks, updateTask } from "../services/task.service";
+import { parseApiError } from "../utils/parseApiError";
 
 export type StatusFilter = "all" | "pending" | "done";
 
@@ -32,8 +33,11 @@ export function useTasks() {
     try {
       await deleteTask(id);
       setTasks((prev) => prev.filter((t) => t._id !== id));
-    } catch {
-      setToast({ message: "Erro ao deletar task.", type: "error" });
+    } catch (error) {
+      setToast({
+        message: parseApiError(error, "Erro ao deletar task."),
+        type: "error",
+      });
     }
   };
 
@@ -64,8 +68,11 @@ export function useTasks() {
       setTasks((prev) =>
         prev.map((t) => (t._id === task._id ? { ...t, done } : t)),
       );
-    } catch {
-      setToast({ message: "Erro ao atualizar task.", type: "error" });
+    } catch (error) {
+      setToast({
+        message: parseApiError(error, "Erro ao atualizar task."),
+        type: "error",
+      });
     }
   };
 

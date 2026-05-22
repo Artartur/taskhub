@@ -6,6 +6,7 @@ import SubmitButton from "../SubmitButton";
 import { createTaskSchema } from "@/app/schemas/task.schema";
 import { createTask, updateTask } from "@/app/services/task.service";
 import { Task } from "@/app/interfaces/Task";
+import { parseApiError } from "@/app/utils/parseApiError";
 
 type TaskModalState = { error: string } | { success: true; task: Task } | null;
 
@@ -25,12 +26,12 @@ async function taskAction(
       : await createTask({ ...result.data, done: false });
 
     return { success: true, task };
-  } catch {
-    return {
-      error: id
-        ? "Não foi possível atualizar a task. Tente novamente."
-        : "Não foi possível criar a task. Tente novamente.",
-    };
+  } catch (error) {
+    const fallback = id
+      ? "Não foi possível atualizar a task. Tente novamente."
+      : "Não foi possível criar a task. Tente novamente.";
+
+    return { error: parseApiError(error, fallback) };
   }
 }
 

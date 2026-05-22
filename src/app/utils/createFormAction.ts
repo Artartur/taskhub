@@ -1,4 +1,5 @@
 import { ZodType } from "zod";
+import { parseApiError } from "./parseApiError";
 
 export type FormState = { error: string } | { success: true } | null;
 
@@ -14,8 +15,8 @@ export function createFormAction<T>(
 
     try {
       await handler(result.data);
-    } catch {
-      return { error: errorMessage };
+    } catch (error) {
+      return { error: parseApiError(error, errorMessage) };
     }
 
     return { success: true };
