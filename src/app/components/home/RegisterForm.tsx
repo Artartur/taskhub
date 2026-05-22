@@ -1,9 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Field from "../Field";
 import SubmitButton from "../SubmitButton";
+import Toast from "../Toast";
 import { Tab } from "@/app/interfaces/tab";
+import { ToastState } from "@/app/interfaces/Toast";
 import { registerSchema } from "@/app/schemas/auth.schema";
 import { register } from "@/app/services/auth.service";
 import { createFormAction } from "@/app/utils/createFormAction";
@@ -11,7 +13,7 @@ import { createFormAction } from "@/app/utils/createFormAction";
 const registerAction = createFormAction(
   registerSchema,
   register,
-  "Não foi possível criar a conta. Tente novamente.",
+  "We were unable to create the account. Please try again.",
 );
 
 export default function RegisterForm({
@@ -20,6 +22,21 @@ export default function RegisterForm({
   onTabChangeAction: (tab: Tab) => void;
 }) {
   const [state, formAction] = useActionState(registerAction, null);
+  const [dismissedFor, setDismissedFor] = useState<typeof state>(null);
+
+  const toast: ToastState | null =
+    state && state !== dismissedFor
+      ? "error" in state
+        ? { message: state.error, type: "error" }
+        : { message: "Account created successfully!", type: "success" }
+      : null;
+
+  useEffect(() => {
+    if (state && "success" in state) {
+      const timer = setTimeout(() => onTabChangeAction("login"), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [state, onTabChangeAction]);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
@@ -42,10 +59,6 @@ export default function RegisterForm({
         placeholder="••••••••"
       />
 
-      {state?.error && (
-        <p className="text-sm text-red-500 -mt-1">{state.error}</p>
-      )}
-
       <SubmitButton label="Criar conta" />
 
       <p className="text-center text-sm text-stone-500">
@@ -58,6 +71,14 @@ export default function RegisterForm({
           Entrar
         </button>
       </p>
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onDismissAction={() => setDismissedFor(state)}
+        />
+      )}
     </form>
   );
 }
