@@ -9,7 +9,7 @@ export async function login(payload: LoginPayload) {
 }
 
 export async function logout() {
-  return await api.post("/auth/logout", {});
+  return await api.post<{ message: string }>("/auth/logout", {});
 }
 
 export async function register(payload: RegisterPayload) {
