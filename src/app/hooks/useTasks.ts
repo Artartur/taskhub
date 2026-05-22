@@ -3,13 +3,25 @@ import { Task } from "../interfaces/Task";
 import { ToastState } from "../interfaces/Toast";
 import { deleteTask, getTasks, updateTask } from "../services/task.service";
 
+export type StatusFilter = "all" | "pending" | "done";
+
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | undefined>(undefined);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
   const completed = tasks.filter((t) => t.done).length;
+
+  const filteredTasks = tasks
+    .filter((t) => t.title.toLowerCase().includes(search.toLowerCase()))
+    .filter((t) => {
+      if (statusFilter === "done") return t.done;
+      if (statusFilter === "pending") return !t.done;
+      return true;
+    });
 
   const handleClose = () => {
     setIsModalOpen(false);
@@ -70,6 +82,7 @@ export function useTasks() {
   return {
     completed,
     editingTask,
+    filteredTasks,
     handleClose,
     handleDelete,
     handleEdit,
@@ -77,7 +90,11 @@ export function useTasks() {
     handleToggle,
     isModalOpen,
     openModal,
+    search,
+    setSearch,
+    setStatusFilter,
     setToast,
+    statusFilter,
     tasks,
     toast,
   };

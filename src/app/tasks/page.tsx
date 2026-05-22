@@ -4,8 +4,9 @@ import { logout } from "../services/auth.service";
 import { useRouter } from "next/navigation";
 import { useTasks } from "../hooks/useTasks";
 import Toast from "../components/Toast";
-import Header from "../components/task/Header";
 import EmptyState from "../components/task/EmptyState";
+import Filter from "../components/task/Filter";
+import Header from "../components/task/Header";
 import TaskCard from "../components/task/TaskCard";
 import TaskModal from "../components/task/TaskModal";
 
@@ -14,11 +15,16 @@ export default function TasksPage() {
   const {
     tasks,
     completed,
+    filteredTasks,
     toast,
     setToast,
     isModalOpen,
     editingTask,
     openModal,
+    search,
+    setSearch,
+    statusFilter,
+    setStatusFilter,
     handleToggle,
     handleDelete,
     handleSuccess,
@@ -56,11 +62,24 @@ export default function TasksPage() {
           </button>
         </div>
 
+        {tasks.length > 0 && (
+          <Filter
+            search={search}
+            statusFilter={statusFilter}
+            setSearch={setSearch}
+            setStatusFilter={setStatusFilter}
+          />
+        )}
+
         {tasks.length === 0 ? (
           <EmptyState onNew={openModal} />
+        ) : filteredTasks.length === 0 ? (
+          <p className="text-sm text-stone-400 text-center mt-10">
+            Nenhuma task encontrada.
+          </p>
         ) : (
           <ul className="flex flex-col gap-3">
-            {tasks.map((task) => (
+            {filteredTasks.map((task) => (
               <TaskCard
                 key={task._id}
                 task={task}
